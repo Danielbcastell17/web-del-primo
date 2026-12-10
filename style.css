@@ -1,115 +1,675 @@
-/* Variables generales de color y tipografía */
+/* =========================================================
+   Taller Piñón Fijo — hoja de estilos general
+   Solo CSS básico: sin media queries ni JavaScript.
+   La adaptación a distintos anchos se hace con Flexbox
+   (flex-wrap) y Grid (auto-fit + minmax).
+   ========================================================= */
+
+/* ---------- 1. Paleta y tipografía (variables) ---------- */
 :root {
-    --color-primario: #1f2937;
-    --color-acento: #d9534f;
-    --color-fondo: #f4f4f4;
-    --color-texto: #333333;
-    --color-blanco: #ffffff;
+    --azul: #14394F;          /* azul taller: cabecera, títulos, botones */
+    --azul-oscuro: #0E2A3B;   /* hover y fondos muy oscuros */
+    --azul-claro: #E3ECF0;    /* secciones alternas */
+    --amarillo: #F4B400;      /* cinta de manillar: acento y promoción */
+    --rojo: #B3261E;          /* avisos y estado "cerrado" */
+    --verde: #14532D;         /* estado "abierto" */
+    --enlace: #0A5A8C;        /* enlaces sobre fondo claro */
+    --texto: #1E2A32;         /* texto principal */
+    --texto-suave: #43545E;   /* créditos y notas */
+    --fondo: #F4F7F6;         /* fondo general de la página */
+    --blanco: #FFFFFF;
+
+    --fuente-titulos: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    --fuente-texto: Verdana, Geneva, sans-serif;
 }
 
-* {
+/* ---------- 2. Modelo de caja y base ---------- */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--color-texto);
-    line-height: 1.6;
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--texto);
+    background-color: var(--fondo);
 }
 
-/* Cabecera */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+p,
+li,
+dd,
+td,
+th {
+    overflow-wrap: break-word;
+}
+
+/* ---------- 3. Títulos ---------- */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fuente-titulos);
+    color: var(--azul);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin: 0 0 1rem;
+}
+
+/* Los títulos de sección llevan una línea punteada, como una cadena */
+h2 {
+    font-size: 1.7rem;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 6px dotted var(--amarillo);
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+}
+
+h4 {
+    font-size: 1.05rem;
+    margin: 0 0 0.25rem;
+}
+
+/* ---------- 4. Enlaces y foco de teclado ---------- */
+a {
+    color: var(--enlace);
+}
+
+a:hover {
+    color: var(--azul);
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+.tabla-contenedor:focus {
+    outline: 3px solid var(--enlace);
+    outline-offset: 3px;
+}
+
+/* ---------- 5. Contenedor común ----------
+   El padding derecho es mayor para reservar sitio al botón
+   fijo "volver arriba" y que nunca tape contenido. */
+.contenedor {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 3.75rem;
+}
+
+/* ---------- 6. Cabecera y navegación ---------- */
 .cabecera {
-    background-color: var(--color-primario);
-    color: var(--color-blanco);
-    padding: 1rem 1.5rem;
+    background-color: var(--azul);
+    color: var(--blanco);
+    border-bottom: 6px dotted var(--amarillo);
 }
 
-.cabecera-contenido {
-    max-width: 1000px;
-    margin: 0 auto;
+.cabecera-interior {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
 }
 
-.logo {
-    font-size: 1.3rem;
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--blanco);
+    text-decoration: none;
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
     font-weight: bold;
 }
 
-.navegacion {
+.marca:hover {
+    color: var(--amarillo);
+}
+
+.marca-sello {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--amarillo);
+    color: var(--azul);
+    font-size: 1.1rem;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 0.4rem 0.1rem;
+    color: var(--blanco);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+    color: var(--blanco);
+    border-bottom-color: var(--amarillo);
+}
+
+.cabecera a:focus,
+.pie a:focus {
+    outline-color: var(--amarillo);
+}
+
+/* ---------- 7. Portada ---------- */
+.portada {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    background-color: var(--fondo);
+}
+
+.portada-interior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+}
+
+.portada-texto {
+    flex: 1 1 20rem;
+}
+
+.portada-imagen {
+    flex: 1 1 16rem;
+}
+
+.portada-imagen img {
+    display: block;
+    width: 100%;
+    border: 4px solid var(--azul);
+    border-radius: 1rem;
+}
+
+.portada-lema {
+    max-width: 38rem;
+    font-size: 1.1rem;
+    margin: 0 0 1.5rem;
+}
+
+.portada-simple {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+.portada-simple .portada-lema {
+    margin-bottom: 0;
+}
+
+.migas {
+    margin: 0 0 1rem;
+}
+
+/* ---------- 8. Botones ---------- */
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.boton {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border: 3px solid var(--azul);
+    border-radius: 0.4rem;
+    font-family: var(--fuente-titulos);
+    font-size: 1.05rem;
+    font-weight: bold;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton-principal,
+.boton-oscuro {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+.boton-principal:hover,
+.boton-oscuro:hover {
+    background-color: var(--azul-oscuro);
+    color: var(--amarillo);
+}
+
+.boton-secundario {
+    background-color: transparent;
+    color: var(--azul);
+}
+
+.boton-secundario:hover {
+    background-color: var(--azul-claro);
+    color: var(--azul);
+}
+
+/* ---------- 9. Bloque promocional ---------- */
+.promo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    background-color: var(--amarillo);
+    color: var(--azul);
+    border: 4px dotted var(--azul);
+    border-radius: 0.75rem;
+}
+
+.promo-texto {
+    flex: 1 1 20rem;
+}
+
+.promo h2 {
+    margin-top: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.promo p {
+    margin: 0;
+}
+
+.promo-enlace {
+    flex: 0 1 auto;
+}
+
+.promo a:focus {
+    outline-color: var(--azul);
+}
+
+/* ---------- 10. Secciones ---------- */
+.seccion {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.seccion-alt {
+    background-color: var(--azul-claro);
+}
+
+.intro {
+    max-width: 45rem;
+    margin: 0 0 1.5rem;
+}
+
+.aviso {
+    max-width: 50rem;
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--blanco);
+    border-left: 6px solid var(--rojo);
+}
+
+.nota-enlace {
+    margin: 1.5rem 0 0;
+}
+
+/* Grupos de contenido: Grid que se adapta al ancho disponible */
+.grupos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+}
+
+.grupo {
+    padding: 1.25rem;
+    background-color: var(--blanco);
+    border: 2px solid var(--azul);
+    border-top-width: 8px;
+}
+
+.grupo p {
+    margin: 0 0 0.75rem;
+}
+
+.grupo ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.lista-servicios,
+.datos {
+    padding-left: 0;
+    list-style: none;
+}
+
+.grupo .lista-servicios,
+.grupo .datos {
+    padding-left: 0;
+}
+
+.lista-servicios li {
+    margin-bottom: 1rem;
+}
+
+.datos li {
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- 11. Etapas del servicio (Flexbox) ---------- */
+.etapas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.etapa {
+    flex: 1 1 12rem;
+    padding: 1.25rem;
+    background-color: var(--blanco);
+    border: 3px dashed var(--azul);
+    border-radius: 0.5rem;
+}
+
+.etapa p {
+    margin: 0;
+}
+
+.etapa-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--azul);
+    color: var(--amarillo);
+    font-family: var(--fuente-titulos);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* ---------- 12. Galería (Grid) ---------- */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1.5rem;
 }
 
-.navegacion a {
-    color: var(--color-blanco);
-    text-decoration: none;
+.ejemplo {
+    margin: 0;
+    background-color: var(--blanco);
+    border: 2px solid var(--azul);
 }
 
-/* Sección principal de portada adaptable sin media queries */
-.portada {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    min-height: 70vh;
-    padding: 3rem 1.5rem;
-    background-color: var(--color-fondo);
-}
-
-.portada-contenido {
-    max-width: 750px;
+.ejemplo img {
+    display: block;
     width: 100%;
+    border-bottom: 2px solid var(--azul);
 }
 
-.portada-contenido h1 {
-    font-size: 2.2rem;
-    margin-bottom: 1rem;
-    color: var(--color-primario);
+.ejemplo figcaption {
+    padding: 1rem;
 }
 
-.portada-contenido p {
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
+.ejemplo p {
+    margin: 0 0 0.6rem;
 }
 
-/* Botones de llamada a la acción */
-.portada-botones {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+.credito {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
 }
 
-.btn-principal,
-.btn-secundario {
+/* ---------- 13. Tablas ---------- */
+.tabla-contenedor {
+    overflow-x: auto;
+    background-color: var(--blanco);
+    border: 2px solid var(--azul);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+caption {
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: bold;
+    background-color: var(--azul-claro);
+    color: var(--azul);
+}
+
+th,
+td {
+    padding: 0.5rem 0.4rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #B9CAD3;
+}
+
+thead th {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+tbody th {
+    color: var(--azul);
+}
+
+.detalle {
+    display: block;
+    font-weight: normal;
+    color: var(--texto);
+}
+
+.estado {
     display: inline-block;
-    padding: 0.85rem 1.75rem;
-    border-radius: 6px;
-    text-decoration: none;
+    padding: 0.1rem 0.5rem;
+    border: 2px solid;
+    border-radius: 1rem;
     font-weight: bold;
 }
 
-.btn-principal {
-    background-color: var(--color-acento);
-    color: var(--color-blanco);
+.estado-abierto {
+    background-color: #E2F3E8;
+    color: var(--verde);
 }
 
-.btn-secundario {
-    border: 2px solid var(--color-acento);
-    color: var(--color-acento);
+.estado-cerrado {
+    background-color: #FBE4E2;
+    color: #8C1D18;
 }
 
-/* Pie / Contacto */
+/* ---------- 14. Preguntas frecuentes ---------- */
+.preguntas {
+    max-width: 50rem;
+    margin: 0;
+}
+
+.pregunta {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--blanco);
+    border-left: 6px solid var(--amarillo);
+}
+
+.pregunta dt {
+    font-family: var(--fuente-titulos);
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+.pregunta dd {
+    margin: 0.25rem 0 0;
+}
+
+/* ---------- 15. Formulario ---------- */
+.formulario {
+    max-width: 36rem;
+}
+
+.campo {
+    margin: 0 0 1.25rem;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    font: inherit;
+    color: var(--texto);
+    background-color: var(--blanco);
+    border: 2px solid var(--azul);
+    border-radius: 0.35rem;
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario ::placeholder {
+    color: var(--texto-suave);
+    opacity: 1;
+}
+
+/* ---------- 16. Pie de página ---------- */
 .pie {
-    background-color: var(--color-primario);
-    color: var(--color-blanco);
-    text-align: center;
-    padding: 1.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    background-color: var(--azul);
+    color: var(--blanco);
+    border-top: 6px dotted var(--amarillo);
+}
+
+.pie-interior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+}
+
+.pie-bloque {
+    flex: 1 1 12rem;
+}
+
+.pie-bloque p {
+    margin: 0 0 0.5rem;
+}
+
+.pie-nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.pie-nota {
+    font-size: 0.9rem;
+    color: #D5E1E7;
+}
+
+.pie-titulo {
+    margin: 0 0 0.6rem;
+    padding-bottom: 0;
+    border-bottom: none;
+    font-size: 1.1rem;
+    color: var(--amarillo);
+}
+
+.pie ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pie li {
+    margin-bottom: 0.4rem;
+}
+
+.pie a {
+    color: var(--blanco);
+}
+
+.pie a:hover {
+    color: var(--amarillo);
+}
+
+/* ---------- 17. Enlace "volver arriba" ----------
+   Posición fija en la esquina inferior derecha. Es pequeño y
+   el .contenedor deja un margen derecho libre para él, así que
+   no tapa texto ni controles aunque la ventana sea estrecha. */
+.volver-arriba {
+    position: fixed;
+    right: 0.5rem;
+    bottom: 0.75rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 3px solid var(--azul);
+    border-radius: 50%;
+    background-color: var(--amarillo);
+    color: var(--azul);
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.volver-arriba:hover {
+    background-color: var(--azul);
+    color: var(--amarillo);
+    border-color: var(--amarillo);
+}
+
+.volver-arriba:focus {
+    outline-color: var(--azul);
+    outline-offset: 3px;
 }

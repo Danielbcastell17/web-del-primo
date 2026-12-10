@@ -3,41 +3,441 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taller del Primo - Mecánica y Mantenimiento</title>
+    <title>Taller Primo | Reparación y mantenimiento de bicicletas</title>
+    <meta name="description" content="Taller Primo: pequeño taller de reparación y mantenimiento de bicicletas. Servicios, proceso, precios de ejemplo, horario y contacto (web ficticia de práctica).">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Cabecera general -->
-    <header class="cabecera">
-        <div class="cabecera-contenido">
-            <span class="logo">Taller del Primo</span>
-            <nav class="navegacion">
-                <a href="#inicio">Inicio</a>
-                <a href="#contacto">Contacto</a>
+
+    <header class="cabecera" id="arriba">
+        <div class="contenedor cabecera-interior">
+            <a class="marca" href="index.html">
+                <span class="marca-sello" aria-hidden="true">PF</span>
+                <span class="marca-nombre">Taller Primo</span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <ul class="menu">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proceso">Proceso</a></li>
+                    <li><a href="#precios">Precios</a></li>
+                    <li><a href="#horario">Horario</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                    <li><a href="consejos.html">Consejos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Contenido principal -->
-    <main id="inicio">
-        <section class="portada">
-            <div class="portada-contenido">
-                <h1>Reparación y mantenimiento integral del automóvil</h1>
-                <p>
-                    Mecánica rápida, diagnosis electrónica y revisiones pre-ITV con total 
-                    transparencia y presupuesto sin compromiso.
-                </p>
-                <div class="portada-botones">
-                    <a href="#contacto" class="btn-principal">Pedir cita o presupuesto</a>
-                    <a href="tel:+34600000000" class="btn-secundario">Llamar al taller</a>
+    <main>
+
+        <!-- PORTADA -->
+        <section class="portada" aria-labelledby="titulo-portada">
+            <div class="contenedor portada-interior">
+                <div class="portada-texto">
+                    <h1 id="titulo-portada">Taller Primo: reparación y mantenimiento de bicicletas</h1>
+                    <p class="portada-lema">Pinchazos, frenos, cambios y revisiones en un taller pequeño donde se te explica qué le pasa a tu bici y qué hace falta para arreglarla.</p>
+                    <p class="botones">
+                        <a class="boton boton-principal" href="#contacto">Contactar con el taller</a>
+                        <a class="boton boton-secundario" href="#servicios">Ver servicios</a>
+                    </p>
+                </div>
+                <div class="portada-imagen">
+                    <img src="img/portada.svg" width="400" height="260" alt="Ilustración de una bicicleta amarilla sujeta en un soporte de taller, delante de un panel con herramientas colgadas.">
                 </div>
             </div>
         </section>
+
+        <!-- BLOQUE PROMOCIONAL -->
+        <aside class="contenedor" aria-labelledby="titulo-promo">
+            <div class="promo">
+                <div class="promo-texto">
+                    <h2 id="titulo-promo">Antes de volver a salir en bici, pasa una revisión</h2>
+                    <p>Tras semanas sin usarla, la bicicleta puede tener los frenos desgastados, las cubiertas con poco aire o la cadena seca. Una revisión a tiempo ayuda a detectarlo antes de rodar.</p>
+                </div>
+                <p class="promo-enlace">
+                    <a class="boton boton-oscuro" href="#proceso">Ver cómo es una revisión</a>
+                </p>
+            </div>
+        </aside>
+
+        <!-- SERVICIOS -->
+        <section class="seccion" id="servicios" aria-labelledby="titulo-servicios">
+            <div class="contenedor">
+                <h2 id="titulo-servicios">Qué trabajos hacemos</h2>
+                <p class="intro">Agrupamos los servicios por la parte de la bicicleta que se revisa. Si no ves tu caso, escríbenos y lo consultamos.</p>
+
+                <div class="grupos">
+                    <article class="grupo">
+                        <h3>Ruedas y neumáticos</h3>
+                        <ul class="lista-servicios">
+                            <li>
+                                <h4>Reparación de pinchazos</h4>
+                                <p>Localizamos el agujero, cambiamos o reparamos la cámara y comprobamos que la cubierta no tenga restos que vuelvan a pinchar.</p>
+                            </li>
+                            <li>
+                                <h4>Ajuste de ruedas</h4>
+                                <p>Revisamos que la rueda gire recta, que los radios estén tensos y que el buje no tenga holguras.</p>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="grupo">
+                        <h3>Frenos y transmisión</h3>
+                        <ul class="lista-servicios">
+                            <li>
+                                <h4>Ajuste de frenos</h4>
+                                <p>Revisamos zapatas o pastillas, cables y tacto de las manetas para que la bici frene de forma progresiva.</p>
+                            </li>
+                            <li>
+                                <h4>Revisión de cambios y cadena</h4>
+                                <p>Ajustamos el cambio, limpiamos y engrasamos la cadena y valoramos si piñones o plato están desgastados.</p>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="grupo">
+                        <h3>Revisiones generales</h3>
+                        <ul class="lista-servicios">
+                            <li>
+                                <h4>Revisión básica</h4>
+                                <p>Repaso rápido de presión, frenos, cadena, luces y apriete de piezas para salir con confianza.</p>
+                            </li>
+                            <li>
+                                <h4>Revisión completa</h4>
+                                <p>Repaso más detallado de todos los componentes, con un resumen de lo que conviene arreglar y lo que puede esperar.</p>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <p class="nota-enlace">¿Quieres cuidar tu bici entre visita y visita? Lee nuestros <a href="consejos.html">consejos de mantenimiento</a>.</p>
+            </div>
+        </section>
+
+        <!-- PROCESO -->
+        <section class="seccion seccion-alt" id="proceso" aria-labelledby="titulo-proceso">
+            <div class="contenedor">
+                <h2 id="titulo-proceso">Qué pasa cuando dejas tu bicicleta</h2>
+                <p class="intro">Estas son las cuatro etapas del servicio, en orden. Todavía no se pueden hacer reservas desde la web.</p>
+
+                <ol class="etapas">
+                    <li class="etapa">
+                        <span class="etapa-numero" aria-hidden="true">1</span>
+                        <h3>Revisión</h3>
+                        <p>Miramos la bicicleta contigo, anotamos el problema que describes y comprobamos las piezas relacionadas.</p>
+                    </li>
+                    <li class="etapa">
+                        <span class="etapa-numero" aria-hidden="true">2</span>
+                        <h3>Presupuesto</h3>
+                        <p>Te explicamos qué hay que arreglar y cuánto costaría. No se hace nada sin que lo hayas aceptado.</p>
+                    </li>
+                    <li class="etapa">
+                        <span class="etapa-numero" aria-hidden="true">3</span>
+                        <h3>Reparación</h3>
+                        <p>Hacemos los trabajos acordados y probamos que todo funcione antes de darla por terminada.</p>
+                    </li>
+                    <li class="etapa">
+                        <span class="etapa-numero" aria-hidden="true">4</span>
+                        <h3>Recogida</h3>
+                        <p>Te avisamos cuando esté lista, repasamos lo que se ha hecho y te la entregamos.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section class="seccion" id="ejemplos" aria-labelledby="titulo-ejemplos">
+            <div class="contenedor">
+                <h2 id="titulo-ejemplos">Bicicletas que podemos atender</h2>
+                <p class="intro">Tres ejemplos de tipos de bicicleta y del trabajo habitual en cada una. Son ilustraciones de muestra, <strong>no son trabajos reales</strong> del taller.</p>
+
+                <div class="galeria">
+                    <figure class="ejemplo">
+                        <img src="img/ciudad.svg" width="400" height="260" alt="Ilustración de una bicicleta de ciudad roja con guardabarros, manillar elevado y una cesta delante.">
+                        <figcaption>
+                            <h3>Bicicleta de ciudad</h3>
+                            <p>Trabajo habitual: ajuste de frenos, cambio de cámara y engrase de cadena para el uso diario.</p>
+                            <p class="credito">Ilustración original en SVG creada para este proyecto con ayuda de IA (Claude, Anthropic).</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="ejemplo">
+                        <img src="img/montana.svg" width="400" height="260" alt="Ilustración de una bicicleta de montaña azul con neumáticos anchos y horquilla amarilla, con montañas al fondo.">
+                        <figcaption>
+                            <h3>Bicicleta de montaña</h3>
+                            <p>Trabajo habitual: limpieza tras salidas con barro, revisión de frenos y ajuste de cambios.</p>
+                            <p class="credito">Ilustración original en SVG creada para este proyecto con ayuda de IA (Claude, Anthropic).</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="ejemplo">
+                        <img src="img/carretera.svg" width="400" height="260" alt="Ilustración de una bicicleta de carretera con cuadro amarillo, manillar curvo y ruedas finas.">
+                        <figcaption>
+                            <h3>Bicicleta de carretera</h3>
+                            <p>Trabajo habitual: revisión de transmisión, cintas de manillar y comprobación de ruedas y cubiertas.</p>
+                            <p class="credito">Ilustración original en SVG creada para este proyecto con ayuda de IA (Claude, Anthropic).</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRECIOS -->
+        <section class="seccion seccion-alt" id="precios" aria-labelledby="titulo-precios">
+            <div class="contenedor">
+                <h2 id="titulo-precios">Precios de referencia</h2>
+                <p class="aviso"><strong>Importante:</strong> los precios de esta tabla son ejemplos provisionales inventados para esta práctica. No son un presupuesto ni un compromiso.</p>
+
+                <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="titulo-precios">
+                    <table>
+                        <caption>Ejemplos provisionales de mano de obra (sin piezas)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Trabajo y qué incluye</th>
+                                <th scope="col">Precio de ejemplo (provisional)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Reparar un pinchazo <span class="detalle">Desmontar, reparar o cambiar la cámara y montar de nuevo.</span></th>
+                                <td>8 €</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Ajuste de frenos <span class="detalle">Revisar y regular zapatas o pastillas y cables.</span></th>
+                                <td>12 €</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Ajuste de cambios <span class="detalle">Regular el cambio para que las marchas entren bien.</span></th>
+                                <td>12 €</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Limpieza y engrase de cadena <span class="detalle">Limpiar la transmisión y engrasar la cadena.</span></th>
+                                <td>10 €</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Revisión básica <span class="detalle">Repaso de presión, frenos, cadena, luces y apriete de piezas.</span></th>
+                                <td>25 €</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Revisión completa <span class="detalle">Repaso detallado de todos los componentes con resumen escrito.</span></th>
+                                <td>45 €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- HORARIO -->
+        <section class="seccion" id="horario" aria-labelledby="titulo-horario">
+            <div class="contenedor">
+                <h2 id="titulo-horario">Cuándo puedes venir</h2>
+                <p class="aviso"><strong>Importante:</strong> este horario es ficticio y provisional. Se confirmará cuando el taller abra.</p>
+
+                <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="titulo-horario">
+                    <table class="tabla-horario">
+                        <caption>Horario orientativo de apertura (provisional)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Día</th>
+                                <th scope="col">Horas</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Lunes</th>
+                                <td>9:30–13:30 y 16:00–19:30</td>
+                                <td><span class="estado estado-abierto">Abierto</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Martes</th>
+                                <td>9:30–13:30 y 16:00–19:30</td>
+                                <td><span class="estado estado-abierto">Abierto</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Miércoles</th>
+                                <td>9:30–13:30 y 16:00–19:30</td>
+                                <td><span class="estado estado-abierto">Abierto</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Jueves</th>
+                                <td>9:30–13:30 y 16:00–19:30</td>
+                                <td><span class="estado estado-abierto">Abierto</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Viernes</th>
+                                <td>9:30–13:30</td>
+                                <td><span class="estado estado-abierto">Abierto (solo mañana)</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sábado</th>
+                                <td>10:00–13:30</td>
+                                <td><span class="estado estado-abierto">Abierto (solo mañana)</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Domingo</th>
+                                <td>—</td>
+                                <td><span class="estado estado-cerrado">Cerrado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE EL TALLER -->
+        <section class="seccion seccion-alt" id="taller" aria-labelledby="titulo-taller">
+            <div class="contenedor">
+                <h2 id="titulo-taller">Sobre el taller</h2>
+                <p class="intro">Piñón Fijo es un proyecto de taller pequeño que quiere dejar de depender del boca a boca y tener presencia en Internet. Esta web es una práctica y todavía no recoge datos reales del negocio.</p>
+
+                <div class="grupos">
+                    <article class="grupo">
+                        <h3>Cómo queremos trabajar</h3>
+                        <ul>
+                            <li>Explicar el problema con palabras sencillas.</li>
+                            <li>Pedir tu visto bueno antes de cualquier reparación.</li>
+                            <li>Arreglar lo necesario, sin añadir trabajos de más.</li>
+                        </ul>
+                    </article>
+                    <article class="grupo">
+                        <h3>A quién atendemos</h3>
+                        <ul>
+                            <li>Personas que usan la bici para ir al trabajo o a clase.</li>
+                            <li>Quien sale a pasear o a rodar los fines de semana.</li>
+                            <li>Quien vuelve a usar una bici que llevaba tiempo guardada.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES -->
+        <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+            <div class="contenedor">
+                <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+                <p class="intro">Respuestas provisionales: algunas condiciones aún no están decididas y se confirmarán al abrir.</p>
+
+                <dl class="preguntas">
+                    <div class="pregunta">
+                        <dt>¿Hace falta pedir cita?</dt>
+                        <dd>Todavía no está decidido. Mientras tanto, puedes escribirnos desde el <a href="#formulario">formulario</a> y te diremos cómo organizarlo.</dd>
+                    </div>
+                    <div class="pregunta">
+                        <dt>¿Cuánto tarda una revisión?</dt>
+                        <dd>Depende del estado de la bicicleta y de si hay que pedir piezas. No podemos prometer plazos hasta ver la bici.</dd>
+                    </div>
+                    <div class="pregunta">
+                        <dt>¿Qué conviene traer al taller?</dt>
+                        <dd>La bicicleta, una breve descripción de lo que notas (ruidos, frenado, pinchazos) y, si los tienes, los accesorios que quieras que revisemos, como luces o cesta.</dd>
+                    </div>
+                    <div class="pregunta">
+                        <dt>¿Cuánto costará mi reparación?</dt>
+                        <dd>La <a href="#precios">tabla de precios</a> solo da ejemplos provisionales. El presupuesto real se da tras revisar la bicicleta.</dd>
+                    </div>
+                    <div class="pregunta">
+                        <dt>¿Puedo reservar desde la web?</dt>
+                        <dd>No. Esta web es una práctica y no ofrece reservas reales.</dd>
+                    </div>
+                    <div class="pregunta">
+                        <dt>¿Arregláis todos los tipos de bicicleta?</dt>
+                        <dd>Atendemos bicicletas de ciudad, montaña y carretera. Para otros casos, consúltanos antes de venir.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="seccion seccion-alt" id="contacto" aria-labelledby="titulo-contacto">
+            <div class="contenedor">
+                <h2 id="titulo-contacto">Cómo contactar con el taller</h2>
+                <p class="aviso"><strong>Datos ficticios:</strong> el teléfono, el correo y la dirección de esta sección son inventados y no corresponden a ninguna persona ni negocio real.</p>
+
+                <div class="grupos">
+                    <article class="grupo">
+                        <h3>Datos de contacto</h3>
+                        <ul class="datos">
+                            <li><strong>Teléfono (ficticio):</strong> 000 000 000</li>
+                            <li><strong>Correo (ficticio):</strong> hola@pinonfijo.example</li>
+                            <li><strong>Dirección (ficticia):</strong> Calle del Ejemplo, 0, 00000 Ciudad Imaginaria</li>
+                        </ul>
+                    </article>
+                    <article class="grupo">
+                        <h3>Cómo ver dónde estamos</h3>
+                        <p>Cuando el taller tenga una dirección real, aquí se añadirá un enlace a un mapa y las indicaciones para llegar en bici, a pie o en transporte público.</p>
+                        <p>Por ahora, si quieres saber cómo llegar, pregúntanos desde el <a href="#formulario">formulario</a>.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="seccion" id="formulario" aria-labelledby="titulo-formulario">
+            <div class="contenedor">
+                <h2 id="titulo-formulario">Cuéntanos qué le pasa a tu bici</h2>
+                <p class="aviso" id="aviso-formulario"><strong>Es una simulación:</strong> este formulario no envía ni guarda ningún dato. Úsalo solo con datos de prueba inventados.</p>
+
+                <form class="formulario" action="#formulario" method="get" aria-describedby="aviso-formulario">
+                    <p class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="60" autocomplete="off" placeholder="Por ejemplo: Ana Prueba">
+                    </p>
+                    <p class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" required autocomplete="off" placeholder="ana@ejemplo.example">
+                    </p>
+                    <p class="campo">
+                        <label for="servicio">Tipo de servicio</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Elige una opción</option>
+                            <option value="pinchazo">Reparar un pinchazo</option>
+                            <option value="frenos">Ajuste de frenos</option>
+                            <option value="cambios">Ajuste de cambios o cadena</option>
+                            <option value="revision">Revisión general</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </p>
+                    <p class="campo">
+                        <label for="descripcion">Descripción del problema</label>
+                        <textarea id="descripcion" name="descripcion" rows="5" required minlength="10" maxlength="500" placeholder="Por ejemplo: la rueda trasera pierde aire después de unas horas."></textarea>
+                    </p>
+                    <p>
+                        <button class="boton boton-principal" type="submit">Probar el formulario (simulación)</button>
+                    </p>
+                </form>
+            </div>
+        </section>
+
     </main>
 
-    <!-- Destino válido para la llamada a la acción -->
-    <footer id="contacto" class="pie">
-        <p><strong>Contacto:</strong> Tel. 600 000 000 · Calle del Taller, 12 · Lunes a Viernes de 8:00 a 18:00</p>
+    <footer class="pie">
+        <div class="contenedor pie-interior">
+            <div class="pie-bloque">
+                <p class="pie-nombre">Taller Piñón Fijo</p>
+                <p>Reparación y mantenimiento de bicicletas.</p>
+                <p class="pie-nota">Web ficticia de práctica. Datos, precios y horarios de ejemplo.</p>
+            </div>
+            <nav class="pie-bloque" aria-label="Enlaces útiles">
+                <h2 class="pie-titulo">Enlaces útiles</h2>
+                <ul>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#precios">Precios de referencia</a></li>
+                    <li><a href="#horario">Horario</a></li>
+                    <li><a href="#preguntas">Preguntas frecuentes</a></li>
+                    <li><a href="consejos.html">Consejos para tu bici</a></li>
+                </ul>
+            </nav>
+            <div class="pie-bloque">
+                <h2 class="pie-titulo">Contacto</h2>
+                <p><a href="#contacto">Ver datos de contacto</a></p>
+                <p><a href="#formulario">Escribir al taller (simulación)</a></p>
+            </div>
+        </div>
     </footer>
+
+    <a class="volver-arriba" href="#arriba" aria-label="Volver al principio de la página" title="Volver arriba">↑</a>
+
 </body>
 </html>
